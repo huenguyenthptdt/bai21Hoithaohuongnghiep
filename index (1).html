@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bài 21: Hội thảo hướng nghiệp - Tin học 12 (KNTT)</title>
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --success: #15803d;
+      --success-bg: #dcfce7;
+      --danger: #b91c1c;
+      --danger-bg: #fee2e2;
+      --warning-bg: #fef9c3;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      color: #ffffff;
+      padding: 28px 20px;
+      box-shadow: 0 4px 18px rgba(15, 76, 129, 0.25);
+    }
+
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.3;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 16px;
+      opacity: 0.95;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0;
+    }
+
+    .tab-btn {
+      flex: 1 1 200px;
+      background: var(--card);
+      color: var(--primary-dark);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      display: none;
+      margin-bottom: 48px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      color: var(--primary-dark);
+    }
+
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 18px;
+      color: var(--primary);
+    }
+
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .score-box {
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--accent-soft);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+
+    .question-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-meta {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #1e293b;
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 17px;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .options {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+      font-size: 16px;
+    }
+
+    .option-label:hover {
+      background: #f1f5f9;
+      border-color: var(--accent);
+    }
+
+    .option-label input {
+      margin-top: 4px;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+
+    .option-label.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .option-label.incorrect {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 15px;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      color: #14532d;
+      border-left: 4px solid var(--success);
+    }
+
+    .feedback.bad {
+      background: var(--danger-bg);
+      color: #7f1d1d;
+      border-left: 4px solid var(--danger);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 2px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: var(--accent-soft);
+    }
+
+    .result-banner {
+      display: none;
+      background: var(--accent-soft);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin: 16px 0;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .result-banner.show {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 15px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .group-box {
+      border: 1.5px solid #bae6fd;
+      background: #f0f9ff;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .group-box h4 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 17px;
+    }
+
+    .note-box {
+      background: var(--warning-bg);
+      border-left: 5px solid #ca8a04;
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 24px 16px 36px;
+      font-size: 15px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 22px;
+      }
+      .card, .question-item {
+        padding: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="badge">TIN HỌC 12 • KẾT NỐI TRI THỨC VỚI CUỘC SỐNG</div>
+      <h1>Bài 21: Hội thảo hướng nghiệp</h1>
+      <p class="subtitle">Bài giảng trực quan, luyện tập 60 câu trắc nghiệm tương tác &amp; Phiếu dự án tổ chức Hội thảo</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="nav-tabs" aria-label="Chuyển mục bài giảng">
+      <button class="tab-btn active" onclick="switchTab('lecture', this)">1. Tóm tắt bài giảng</button>
+      <button class="tab-btn" onclick="switchTab('quiz', this)">2. Luyện tập 60 câu trắc nghiệm</button>
+      <button class="tab-btn" onclick="switchTab('project', this)">3. Bài tập Hội thảo &amp; Rubric</button>
+    </nav>
+
+    <!-- TAB 1: TÓM TẮT BÀI GIẢNG -->
+    <section id="lecture" class="panel active">
+      <div class="card">
+        <h2>Mục tiêu cốt lõi của bài học</h2>
+        <ul>
+          <li><strong>Ngành nghề &amp; lĩnh vực sử dụng nhân lực CNTT:</strong> Nhận diện sự hiện diện của nhân lực CNTT không chỉ ở ngành phần mềm mà còn mở rộng sang Y tế, Tài chính – Ngân hàng, Nông nghiệp công nghệ cao, Giáo dục, Du lịch và sản xuất.</li>
+          <li><strong>Vai trò &amp; công việc chuyên viên CNTT:</strong> Hiểu rõ nhiệm vụ đặc thù của Kĩ sư phần mềm, Chuyên viên An toàn thông tin, Chuyên viên phân tích dữ liệu (Data Analyst), Quản trị mạng/hệ thống, Phân tích nghiệp vụ (BA) và Thiết kế UI/UX.</li>
+          <li><strong>Thông tin cơ sở đào tạo:</strong> Biết cách tra cứu và đối chiếu mã ngành, tổ hợp xét tuyển, phương thức tuyển sinh, điểm chuẩn và học phí từ nguồn chính thống của các trường Đại học/Cao đẳng.</li>
+          <li><strong>Giao lưu &amp; đạo đức số/AI:</strong> Hợp tác qua kênh truyền thông số, kiểm chứng thông tin để tránh "ảo giác AI", bảo mật dữ liệu cá nhân và ghi chú minh bạch khi dùng AI hỗ trợ.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>Quy trình 3 hoạt động thực hành tổ chức Hội thảo</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 24%;">Hoạt động</th>
+              <th style="width: 42%;">Nội dung chính</th>
+              <th style="width: 34%;">Sản phẩm &amp; Lưu ý</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Hoạt động 1:<br/>Chuẩn bị hội thảo</strong></td>
+              <td>Thành lập các nhóm, bầu Ban tổ chức, phân công nhiệm vụ (MC, Thư kí, Kĩ thuật, Truyền thông), lập kế hoạch và mời chuyên gia.</td>
+              <td>Danh sách nhóm/BTC, kế hoạch chi tiết, thư mời chuyên gia. Không đưa thông tin cá nhân thật lên công cụ AI.</td>
+            </tr>
+            <tr>
+              <td><strong>Hoạt động 2:<br/>Xây dựng bài trình bày</strong></td>
+              <td>Thiết kế slide thuyết trình theo chuyên đề được phân công; đối chiếu số liệu tuyển sinh từ website chính thức của trường.</td>
+              <td>Hệ thống slide hoàn chỉnh, có trích dẫn nguồn rõ ràng; không sao chép số liệu chưa kiểm chứng từ AI.</td>
+            </tr>
+            <tr>
+              <td><strong>Hoạt động 3:<br/>Tổ chức &amp; đánh giá</strong></td>
+              <td>Ban tổ chức học sinh điều hành hội thảo; các nhóm báo cáo, giao lưu hỏi đáp và đánh giá chéo theo bảng tiêu chí (Rubric).</td>
+              <td>Buổi hội thảo đúng tiến độ, biên bản tổng hợp đánh giá cá nhân/nhóm và nhận xét chuẩn hóa của giáo viên.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h2>Luyện tập &amp; Vận dụng thực tiễn</h2>
+        <p><strong>Luyện tập:</strong> Tự tra cứu và chắt lọc thông tin hướng nghiệp về ngành nghề CNTT hoặc lĩnh vực ứng dụng CNTT mà bản thân yêu thích nhất.</p>
+        <p><strong>Vận dụng:</strong> Thiết kế áp phích (Poster) hoặc video clip ngắn chia sẻ kiến thức nghề nghiệp trên kênh truyền thông số để giao lưu, trao đổi cùng bạn bè và người thân.</p>
+        <div class="note-box">
+          <strong>Nguyên tắc thực hành an toàn &amp; minh bạch:</strong> Khi sử dụng công cụ số hoặc AI để gợi ý dàn ý, tạo hình ảnh minh họa hay kịch bản, học sinh cần tự biên tập lại nội dung và ghi rõ chú thích nguồn gốc để đảm bảo tính trung thực và tôn trọng bản quyền.
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 60 CÂU TRẮC NGHIỆM -->
+    <section id="quiz" class="panel">
+      <div class="controls-bar">
+        <div class="filter-group" id="levelFilters">
+          <button class="filter-btn active" onclick="filterLevel('all', this)">Tất cả (60 câu)</button>
+          <button class="filter-btn" onclick="filterLevel('1', this)">Nhận biết (1–20)</button>
+          <button class="filter-btn" onclick="filterLevel('2', this)">Thông hiểu (21–40)</button>
+          <button class="filter-btn" onclick="filterLevel('3', this)">Vận dụng (41–60)</button>
+        </div>
+        <div class="score-box" id="liveScore">Đã làm: 0/60 câu</div>
+      </div>
+
+      <div id="quizContainer"></div>
+
+      <div class="result-banner" id="finalResult"></div>
+
+      <div class="action-row">
+        <button class="btn-primary" onclick="gradeAll()">Nộp bài &amp; Chấm điểm toàn bộ</button>
+        <button class="btn-secondary" onclick="resetQuiz()">Làm lại từ đầu</button>
+      </div>
+    </section>
+
+    <!-- TAB 3: BÀI TẬP HỘI THẢO & RUBRIC -->
+    <section id="project" class="panel">
+      <div class="card">
+        <h2>Phiếu giao nhiệm vụ: Trình bày Hội thảo hướng nghiệp</h2>
+        <p><strong>Chủ đề gợi ý:</strong> <em>“Định vị bản thân – Vững bước tương lai cùng Công nghệ thông tin”</em></p>
+        <p><strong>Hình thức:</strong> Chia lớp thành 4 nhóm chuẩn bị trong 01 tuần và tổ chức trình bày, điều hành, phản biện trực tiếp trong 01 tiết (45 phút).</p>
+
+        <div class="grid-2">
+          <div class="group-box">
+            <h4>Nhóm 1 – Nhân lực CNTT đa ngành (7 phút)</h4>
+            <p>Khảo sát nhu cầu nhân lực CNTT trong ít nhất 03 lĩnh vực (Y tế, Nông nghiệp công nghệ cao địa phương, Tài chính – Ngân hàng, Giáo dục, Du lịch...) và nêu vị trí việc làm giao thoa.</p>
+          </div>
+          <div class="group-box">
+            <h4>Nhóm 2 – Công việc chuyên viên CNTT (7 phút)</h4>
+            <p>Phân tích 03 vị trí tiêu biểu (Kĩ sư phần mềm, An toàn thông tin, Phân tích dữ liệu / AI): công việc hằng ngày, kiến thức/kĩ năng, kĩ năng mềm và triển vọng 5 năm.</p>
+          </div>
+          <div class="group-box">
+            <h4>Nhóm 3 – Cơ sở đào tạo CNTT (7 phút)</h4>
+            <p>Tổng hợp thông tin tuyển sinh của ít nhất 03 trường Đại học/Cao đẳng: tên ngành, mã ngành, tổ hợp môn, phương thức xét tuyển, điểm chuẩn năm gần nhất và học phí tham khảo.</p>
+          </div>
+          <div class="group-box">
+            <h4>Nhóm 4 – Ban Tổ chức &amp; Truyền thông (Xuyên suốt)</h4>
+            <p>Lập kịch bản điều hành (MC, thư kí, kĩ thuật), thiết kế 01 ấn phẩm truyền thông (Poster hoặc Video 60 giây) quảng bá hội thảo và soạn thảo mẫu thư mời khách mời.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Bảng tiêu chí đánh giá (Rubric) – Thang điểm 10</h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 20%;">Tiêu chí</th>
+              <th style="width: 20%;">Tốt (2.0 – 2.5đ)</th>
+              <th style="width: 20%;">Khá (1.5 – 1.75đ)</th>
+              <th style="width: 20%;">Đạt (1.0 – 1.25đ)</th>
+              <th style="width: 20%;">Cần cố gắng (&lt; 1.0đ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. Nội dung &amp; Tính xác thực</strong><br/>(2.5 điểm)</td>
+              <td>Đầy đủ, sâu sắc, gắn thực tiễn; số liệu tuyển sinh &amp; nghề nghiệp chính xác 100%, nguồn trích dẫn rõ ràng.</td>
+              <td>Đầy đủ yêu cầu; số liệu chính xác nhưng phân tích còn khái quát, có trích dẫn nguồn.</td>
+              <td>Cơ bản nhưng còn thiếu ý; còn 1–2 số liệu chưa cập nhật mới hoặc thiếu nguồn trích dẫn.</td>
+              <td>Sơ sài, sai lệch số liệu tuyển sinh hoặc sao chép không kiểm chứng.</td>
+            </tr>
+            <tr>
+              <td><strong>2. Thiết kế Slide / Ấn phẩm</strong><br/>(2.5 điểm)</td>
+              <td>Bố cục khoa học, thẩm mĩ, hình ảnh/biểu đồ trực quan, cỡ chữ dễ đọc, từ khóa cô đọng.</td>
+              <td>Bố cục rõ ràng, hình ảnh phù hợp nhưng một vài slide còn hơi nhiều chữ.</td>
+              <td>Bố cục đơn giản, ít hình ảnh minh họa, vài trang trình bày còn rối mắt.</td>
+              <td>Cẩu thả, sao chép dày đặc văn bản lên slide, khó theo dõi.</td>
+            </tr>
+            <tr>
+              <td><strong>3. Thuyết trình &amp; Điều hành</strong><br/>(2.5 điểm)</td>
+              <td>Tự tin, lưu loát, tương tác tốt, đúng thời gian; điều hành hội thảo nhịp nhàng, chuyên nghiệp.</td>
+              <td>Rõ ràng, đúng thời gian nhưng tương tác với người nghe còn hạn chế.</td>
+              <td>Còn phụ thuộc nhiều vào tài liệu đọc sẵn; điều phối thời gian chưa thật sự đều.</td>
+              <td>Đọc nguyên văn trên slide, vượt quá hoặc thiếu nhiều thời gian quy định.</td>
+            </tr>
+            <tr>
+              <td><strong>4. Hợp tác &amp; Phản biện</strong><br/>(2.5 điểm)</td>
+              <td>Phân công đồng đều, phối hợp tốt; trả lời câu hỏi phản biện sắc sảo, thuyết phục.</td>
+              <td>Thành viên có phối hợp; trả lời được phần lớn câu hỏi của lớp và giáo viên.</td>
+              <td>Chỉ 1–2 bạn làm chính; còn lúng túng khi gặp câu hỏi mở rộng.</td>
+              <td>Thiếu hợp tác nhóm, không trả lời được các câu hỏi trọng tâm.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    Bài 21: Hội thảo hướng nghiệp • Tin học 12 (Kết nối tri thức với cuộc sống) • Hoạt động trực tiếp trên trang web
+  </footer>
+
+  <script>
+    const QUESTIONS = [
+      { id: 1, level: 1, q: "Mục tiêu chính của Bài 21 "Hội thảo hướng nghiệp" trong chương trình Tin học 12 (Kết nối tri thức) là gì?", opts: ["A. Nêu được tên một số ngành nghề có sử dụng nhân lực CNTT, giải thích được vai trò của chuyên viên CNTT và tìm hiểu thông tin đào tạo.", "B. Thành thạo kĩ năng lập trình hướng đối tượng bằng ngôn ngữ Python và C++.", "C. Biết cách tháo lắp, sửa chữa phần cứng máy tính và cài đặt hệ điều hành mạng.", "D. Thiết kế được một hệ quản trị cơ sở dữ liệu hoàn chỉnh cho doanh nghiệp lớn."], ans: 0 },
+      { id: 2, level: 1, q: "Nội dung thực hành trọng tâm của Bài 21 được tổ chức dưới hình thức nào?", opts: ["A. Tổ chức một buổi hội thảo hướng nghiệp ngay tại lớp học.", "B. Thi giải toán trên máy tính cầm tay.", "C. Viết bài luận văn cá nhân nộp qua đường bưu điện.", "D. Thực hành lắp ráp mạch điện tử trong phòng thí nghiệm."], ans: 0 },
+      { id: 3, level: 1, q: "Quy trình tổ chức buổi hội thảo hướng nghiệp trong Bài 21 gồm mấy hoạt động thực hành chính?", opts: ["A. 2 hoạt động", "B. 3 hoạt động", "C. 4 hoạt động", "D. 5 hoạt động"], ans: 1 },
+      { id: 4, level: 1, q: "Ba hoạt động thực hành chính khi tổ chức hội thảo hướng nghiệp theo SGK Tin học 12 là gì?", opts: ["A. Chuẩn bị hội thảo; Xây dựng bài trình bày; Tổ chức hội thảo và đánh giá kết quả.", "B. Khảo sát thị trường; Lập trình phần mềm; Chạy thử nghiệm và đóng gói sản phẩm.", "C. Mua sắm thiết bị; Cài đặt phần mềm; Bảo trì hệ thống máy chủ.", "D. Phát phiếu khảo sát; Chấm điểm thi đua; Tổng kết năm học."], ans: 0 },
+      { id: 5, level: 1, q: "Công việc nào sau đây thuộc bước Chuẩn bị hội thảo?", opts: ["A. Thành lập các nhóm, bầu Ban tổ chức, lập kế hoạch và liên hệ mời chuyên gia.", "B. Trình bày báo cáo trước lớp và trả lời câu hỏi phản biện của các bạn.", "C. Chấm điểm chéo giữa các nhóm dựa trên phiếu đánh giá.", "D. Thiết kế hiệu ứng chuyển trang cho các slide thuyết trình."], ans: 0 },
+      { id: 6, level: 1, q: "Trong bước Chuẩn bị hội thảo, nhiệm vụ của Thư kí nhóm là gì?", opts: ["A. Ghi chép cẩn thận nội dung thảo luận, phân công nhiệm vụ và kế hoạch của nhóm.", "B. Trực tiếp đứng lên thuyết trình toàn bộ nội dung của buổi hội thảo.", "C. Quyết định điểm số cuối cùng của tất cả các nhóm trong lớp.", "D. Sửa chữa máy chiếu và hệ thống âm thanh của nhà trường."], ans: 0 },
+      { id: 7, level: 1, q: "Sản phẩm cần hoàn thành sau Hoạt động 2 (Xây dựng bài trình bày) là gì?", opts: ["A. Hệ thống slide/bài trình bày hoàn chỉnh, đạt yêu cầu chuyên môn của các nhóm.", "B. Danh sách phân công trực nhật của lớp trong học kì II.", "C. Một phần mềm trò chơi điện tử chạy trên điện thoại thông minh.", "D. Biên bản tổng kết điểm thi đua cuối buổi hội thảo."], ans: 0 },
+      { id: 8, level: 1, q: "Ai là lực lượng giữ vai trò điều hành trực tiếp buổi hội thảo trong Hoạt động 3?", opts: ["A. Ban tổ chức do học sinh thành lập.", "B. Nhân viên bảo vệ và văn thư nhà trường.", "C. Chỉ có giáo viên chủ nhiệm điều hành từ đầu đến cuối.", "D. Đại diện hội phụ huynh của lớp."], ans: 0 },
+      { id: 9, level: 1, q: "Công cụ nào được sử dụng để đánh giá kết quả thực hiện của các nhóm và cá nhân trong buổi hội thảo?", opts: ["A. Bảng tiêu chí đánh giá (Rubric) đã thống nhất từ trước.", "B. Sổ ghi đầu bài hằng ngày của lớp.", "C. Phiếu khám sức khỏe định kì của học sinh.", "D. Bảng điểm môn Giáo dục thể chất."], ans: 0 },
+      { id: 10, level: 1, q: "Lĩnh vực nào sau đây hiện nay không sử dụng nhân lực Công nghệ thông tin?", opts: ["A. Không có lĩnh vực nào, vì hầu hết mọi lĩnh vực hiện nay đều cần nhân lực CNTT.", "B. Lĩnh vực Y tế và chăm sóc sức khỏe.", "C. Lĩnh vực Tài chính – Ngân hàng.", "D. Lĩnh vực Nông nghiệp và sản xuất công nghiệp."], ans: 0 },
+      { id: 11, level: 1, q: "Khi tìm hiểu về thông tin đào tạo của một cơ sở giáo dục đại học ngành CNTT, yếu tố nào sau đây không thuộc thông tin tuyển sinh cơ bản?", opts: ["A. Thực đơn bữa trưa hằng ngày tại căng tin của trường.", "B. Tên ngành/chuyên ngành đào tạo và mã ngành xét tuyển.", "C. Tổ hợp môn xét tuyển và phương thức xét tuyển.", "D. Điểm chuẩn trúng tuyển của các năm gần nhất."], ans: 0 },
+      { id: 12, level: 1, q: "Nhóm ngành nào sau đây thuộc lĩnh vực Công nghệ thông tin?", opts: ["A. Khoa học máy tính, Kĩ thuật phần mềm, Hệ thống thông tin, An toàn thông tin.", "B. Công nghệ thực phẩm, Kĩ thuật hóa học, Dược học.", "C. Luật kinh tế, Ngôn ngữ Anh, Quan hệ quốc tế.", "D. Kĩ thuật xây dựng cầu đường, Kiến trúc cảnh quan."], ans: 0 },
+      { id: 13, level: 1, q: "Trong phần Luyện tập của Bài 21, học sinh được yêu cầu thực hiện nhiệm vụ gì?", opts: ["A. Tìm kiếm, chắt lọc thông tin hướng nghiệp về ngành nghề mà bản thân yêu thích nhất.", "B. Viết một bài thơ ca ngợi sự phát triển của ngành Công nghệ thông tin.", "C. Vẽ sơ đồ mạch điện của bộ xử lí trung tâm (CPU).", "D. Dịch toàn bộ nội dung sách giáo khoa Tin học 12 sang tiếng Pháp."], ans: 0 },
+      { id: 14, level: 1, q: "Trong phần Vận dụng của Bài 21, học sinh được khuyến khích tạo sản phẩm gì để chia sẻ thông tin hướng nghiệp với bạn bè, người thân?", opts: ["A. Áp phích truyền thông (Poster) hoặc video clip chia sẻ kiến thức nghề nghiệp.", "B. Một bộ máy tính để bàn tự lắp ráp từ các linh kiện cũ.", "C. Một quyển từ điển bách khoa toàn thư in trên giấy.", "D. Một bản kế hoạch kinh doanh quán cà phê."], ans: 0 },
+      { id: 15, level: 1, q: "Năng lực Tin học đặc thù nào được rèn luyện khi học sinh chia sẻ áp phích/video hướng nghiệp lên mạng xã hội hoặc các diễn đàn học tập?", opts: ["A. Giao lưu được với bạn bè qua các kênh truyền thông số để tham khảo và trao đổi ý kiến.", "B. Khả năng bảo trì và sửa chữa cáp quang biển.", "C. Kĩ năng hàn vi mạch điện tử siêu nhỏ.", "D. Khả năng thiết kế phần cứng bộ nhớ RAM."], ans: 0 },
+      { id: 16, level: 1, q: "Công việc chính của một Chuyên viên An toàn thông tin là gì?", opts: ["A. Bảo vệ hệ thống mạng, dữ liệu và ứng dụng khỏi các cuộc tấn công mạng và rò rỉ thông tin.", "B. Thiết kế trang phục biểu diễn cho các sự kiện truyền thông.", "C. Quản lí kho vật tư xây dựng tại các công trình giao thông.", "D. Trực tiếp khám và kê đơn thuốc cho bệnh nhân tại bệnh viện."], ans: 0 },
+      { id: 17, level: 1, q: "Công việc chính của một Kĩ sư phần mềm là gì?", opts: ["A. Phân tích yêu cầu, thiết kế, lập trình, kiểm thử và bảo trì các ứng dụng, phần mềm.", "B. Sửa chữa hệ thống điều hòa nhiệt độ trong các tòa nhà văn phòng.", "C. Lái xe vận chuyển hàng hóa giữa các tỉnh thành.", "D. Soạn thảo hợp đồng lao động và tính lương cho nhân viên."], ans: 0 },
+      { id: 18, level: 1, q: "Công việc chính của một Chuyên viên phân tích dữ liệu (Data Analyst) là gì?", opts: ["A. Thu thập, làm sạch, phân tích dữ liệu để tìm ra xu hướng và hỗ trợ tổ chức ra quyết định.", "B. Lắp đặt đường ống cấp thoát nước cho các khu đô thị mới.", "C. Trực tổng đài chăm sóc khách hàng qua điện thoại bàn.", "D. Vận hành dây chuyền dệt may tại các nhà máy công nghiệp."], ans: 0 },
+      { id: 19, level: 1, q: "Chuyên viên Quản trị mạng và hệ thống chịu trách nhiệm chính về công việc nào?", opts: ["A. Cài đặt, cấu hình, giám sát và đảm bảo hạ tầng mạng, máy chủ của tổ chức hoạt động ổn định.", "B. Thiết kế nội thất và trang trí sân khấu sự kiện.", "C. Kiểm toán báo cáo tài chính cuối năm của doanh nghiệp.", "D. Nghiên cứu lai tạo giống cây trồng chịu hạn."], ans: 0 },
+      { id: 20, level: 1, q: "Chuyên viên Thiết kế trải nghiệm và giao diện người dùng (UI/UX Designer) tập trung vào nhiệm vụ nào?", opts: ["A. Thiết kế giao diện trực quan, dễ sử dụng và tối ưu trải nghiệm người dùng trên website, ứng dụng.", "B. Bảo trì động cơ máy bay tại các cảng hàng không.", "C. Quản lí quỹ tín dụng tại các ngân hàng thương mại.", "D. Giảng dạy môn Giáo dục quốc phòng và an ninh."], ans: 0 },
+
+      { id: 21, level: 2, q: "Tại sao hiện nay nhu cầu nhân lực CNTT lại tăng cao trong các lĩnh vực như Y tế, Ngân hàng, Nông nghiệp và Giáo dục?", opts: ["A. Vì quá trình chuyển đổi số diễn ra mạnh mẽ, các lĩnh vực này đều cần ứng dụng phần mềm, dữ liệu lớn và tự động hóa để nâng cao hiệu quả hoạt động.", "B. Vì các lĩnh vực này không còn tuyển dụng nhân sự thuộc chuyên ngành gốc của họ nữa.", "C. Vì làm việc trong các lĩnh vực này chuyên viên CNTT không cần phải học kiến thức lập trình.", "D. Vì mức học phí đào tạo ngành CNTT thấp hơn tất cả các ngành học khác."], ans: 0 },
+      { id: 22, level: 2, q: "Trong lĩnh vực Y tế, chuyên viên CNTT đóng góp vai trò nào sau đây?", opts: ["A. Xây dựng và vận hành hệ thống hồ sơ bệnh án điện tử, phần mềm đặt lịch khám trực tuyến và hỗ trợ chẩn đoán hình ảnh bằng AI.", "B. Trực tiếp thực hiện các ca phẫu thuật nội soi cho bệnh nhân.", "C. Sản xuất các loại vắc-xin phòng bệnh truyền nhiễm.", "D. Kê đơn thuốc và theo dõi huyết áp hằng ngày cho người bệnh."], ans: 0 },
+      { id: 23, level: 2, q: "Trong lĩnh vực Tài chính – Ngân hàng, vai trò nổi bật của chuyên viên CNTT là gì?", opts: ["A. Phát triển ứng dụng ngân hàng số (Mobile Banking), bảo mật giao dịch trực tuyến và xây dựng hệ thống phát hiện gian lận tài chính.", "B. Trực tiếp kiểm đếm tiền mặt tại quầy giao dịch và thẩm định tài sản thế chấp là bất động sản.", "C. Tư vấn bảo hiểm nhân thọ trực tiếp tại nhà khách hàng.", "D. In ấn tiền giấy và phát hành trái phiếu chính phủ."], ans: 0 },
+      { id: 24, level: 2, q: "Trong lĩnh vực Nông nghiệp công nghệ cao, ứng dụng CNTT thể hiện rõ nhất qua công việc nào?", opts: ["A. Xây dựng hệ thống cảm biến IoT giám sát môi trường nhà kính, phần mềm truy xuất nguồn gốc nông sản và sàn thương mại điện tử nông nghiệp.", "B. Sử dụng sức kéo gia súc để cày bừa trên diện tích ruộng bậc thang.", "C. Thu hoạch nông sản hoàn toàn thủ công và phơi khô tự nhiên.", "D. Chế biến phân bón hữu cơ bằng phương pháp ủ truyền thống."], ans: 0 },
+      { id: 25, level: 2, q: "Trong lĩnh vực Giáo dục và Đào tạo, chuyên viên CNTT tham gia vào công việc nào sau đây?", opts: ["A. Phát triển hệ thống quản lí học tập trực tuyến (LMS), xây dựng học liệu số tương tác và quản trị cơ sở dữ liệu trường học.", "B. Trực tiếp chấm điểm bài thi môn Ngữ văn và Lịch sử cho học sinh.", "C. Quản lí cơ sở vật chất bàn ghế và vệ sinh khuôn viên trường học.", "D. Tổ chức các giải thi đấu thể thao cấp trường."], ans: 0 },
+      { id: 26, level: 2, q: "Sự khác biệt cơ bản giữa ngành Khoa học máy tính và ngành Kĩ thuật phần mềm là gì?", opts: ["A. Khoa học máy tính thiên về nghiên cứu lí thuyết nền tảng, thuật toán, AI; còn Kĩ thuật phần mềm tập trung vào quy trình thiết kế, xây dựng và bảo trì sản phẩm phần mềm quy mô lớn.", "B. Khoa học máy tính chỉ học về sửa chữa phần cứng; còn Kĩ thuật phần mềm chỉ học về thiết kế đồ họa.", "C. Khoa học máy tính không học lập trình; còn Kĩ thuật phần mềm không học toán học.", "D. Hai ngành này hoàn toàn giống nhau về mọi môn học và không có điểm khác biệt nào."], ans: 0 },
+      { id: 27, level: 2, q: "Ngành Hệ thống thông tin tập trung đào tạo sinh viên năng lực gì?", opts: ["A. Phân tích, thiết kế, triển khai và quản trị các hệ thống thông tin phục vụ quản lí, vận hành dữ liệu cho doanh nghiệp, tổ chức.", "B. Thiết kế vi mạch bán dẫn và chế tạo chip điện tử vật lí.", "C. Sáng tác âm nhạc điện tử và biên tập phim điện ảnh.", "D. Quản lí chuỗi cung ứng vận tải đường biển quốc tế."], ans: 0 },
+      { id: 28, level: 2, q: "Tại sao khi xây dựng bài trình bày cho hội thảo hướng nghiệp, Ban tổ chức cần thống nhất Rubric (bảng tiêu chí đánh giá) trước khi các nhóm làm việc?", opts: ["A. Để các nhóm biết rõ yêu cầu trọng tâm cần đạt được, định hướng chuẩn bị nội dung đúng mục tiêu và đảm bảo việc chấm điểm công bằng, khách quan.", "B. Để hạn chế sự sáng tạo của các nhóm, bắt buộc mọi nhóm phải làm slide giống hệt nhau.", "C. Để giáo viên không cần theo dõi quá trình chuẩn bị của các nhóm.", "D. Để loại bỏ các nhóm có ít thành viên tham gia."], ans: 0 },
+      { id: 29, level: 2, q: "Khi thiết kế slide thuyết trình cho buổi hội thảo hướng nghiệp, nguyên tắc trình bày nào sau đây là hợp lí nhất?", opts: ["A. Bố cục rõ ràng, từ khóa cô đọng, cỡ chữ đủ lớn để cả lớp dễ đọc, kết hợp biểu đồ hoặc hình ảnh minh họa trực quan.", "B. Đưa toàn bộ văn bản dài hàng chục dòng từ tài liệu Word lên slide để người thuyết trình đọc theo.", "C. Sử dụng nhiều màu chữ sặc sỡ trên nền tối và chèn dày đặc hiệu ứng chuyển động gây rối mắt.", "D. Không cần ghi tiêu đề cho các slide để tạo sự tò mò cho người nghe."], ans: 0 },
+      { id: 30, level: 2, q: "Ý nghĩa của việc kiểm duyệt bản nháp bài trình bày trước khi buổi hội thảo chính thức diễn ra là gì?", opts: ["A. Kịp thời phát hiện và chỉnh sửa các sai sót về kiến thức, số liệu tuyển sinh, đồng thời cân đối thời lượng trình bày giữa các nhóm.", "B. Để Ban tổ chức sao chép nội dung của nhóm này đưa cho nhóm khác.", "C. Để cắt giảm thời gian thảo luận và phản biện của học sinh trên lớp.", "D. Để chuyển buổi hội thảo thành tiết kiểm tra viết trên giấy."], ans: 0 },
+      { id: 31, level: 2, q: "Việc mời chuyên gia hoặc cựu học sinh đang học tập, làm việc trong ngành CNTT tham dự hội thảo mang lại giá trị gì?", opts: ["A. Cung cấp góc nhìn thực tế sinh động về môi trường làm việc, cơ hội nghề nghiệp và truyền cảm hứng học tập cho học sinh.", "B. Giúp học sinh không cần phải tự tìm hiểu thông tin trước khi đến lớp.", "C. Thay thế hoàn toàn vai trò giảng dạy của giáo viên bộ môn Tin học.", "D. Đảm bảo tất cả học sinh tham dự đều được tuyển thẳng vào các công ty phần mềm."], ans: 0 },
+      { id: 32, level: 2, q: "Khi tìm hiểu thông tin tuyển sinh của các trường đại học đào tạo ngành CNTT, tại sao học sinh cần xem xét nhiều phương thức xét tuyển (như điểm thi tốt nghiệp THPT, học bạ, đánh giá năng lực, chứng chỉ ngoại ngữ)?", opts: ["A. Vì đa dạng phương thức xét tuyển giúp học sinh tận dụng tối đa thế mạnh của bản thân và gia tăng cơ hội trúng tuyển vào ngành học mong muốn.", "B. Vì thí sinh bắt buộc phải nộp hồ sơ cho tất cả các phương thức mới được công nhận kết quả.", "C. Vì điểm chuẩn của các phương thức xét tuyển luôn bằng nhau ở mọi trường.", "D. Vì xét tuyển bằng điểm thi tốt nghiệp THPT đã bị bãi bỏ hoàn toàn."], ans: 0 },
+      { id: 33, level: 2, q: "Hoạt động đánh giá chéo giữa các nhóm trong buổi hội thảo giúp học sinh phát triển năng lực gì?", opts: ["A. Năng lực quan sát, phân tích, phản biện mang tính xây dựng và tự rút kinh nghiệm cho bản thân.", "B. Khả năng lập trình hệ điều hành mã nguồn mở.", "C. Kĩ năng thiết kế phần cứng máy tính cá nhân.", "D. Khả năng ghi nhớ thuộc lòng bảng tuần hoàn các nguyên tố hóa học."], ans: 0 },
+      { id: 34, level: 2, q: "Khi tra cứu thông tin về một ngành nghề CNTT trên Internet, dấu hiệu nào cho thấy nguồn thông tin đó đáng tin cậy?", opts: ["A. Thông tin được đăng tải trên cổng thông tin chính thức của Bộ Giáo dục & Đào tạo, trang chủ các trường đại học hoặc báo cáo của các tổ chức uy tín, có thời gian cập nhật rõ ràng.", "B. Bài viết không ghi tên tác giả, không có ngày đăng và sử dụng ngôn ngữ giật gân trên các diễn đàn ẩn danh.", "C. Thông tin truyền miệng qua các bình luận trên mạng xã hội không có số liệu dẫn chứng.", "D. Bài viết quảng cáo khóa học cấp tốc cam kết mức lương trăm triệu sau 1 tháng học."], ans: 0 },
+      { id: 35, level: 2, q: "Ngoài kiến thức chuyên môn về lập trình và công nghệ, chuyên viên CNTT hiện đại cần trang bị thêm nhóm kĩ năng nào để thành công trong nghề nghiệp?", opts: ["A. Kĩ năng giao tiếp, làm việc nhóm, ngoại ngữ (đặc biệt là tiếng Anh chuyên ngành) và tư duy giải quyết vấn đề.", "B. Chỉ cần kĩ năng đánh máy nhanh bằng 10 ngón, không cần giao tiếp với ai.", "C. Kĩ năng sửa chữa điện dân dụng và cơ khí chế tạo.", "D. Kĩ năng hội họa sơn dầu và điêu khắc truyền thống."], ans: 0 },
+      { id: 36, level: 2, q: "Trong phần Vận dụng, tại sao sản phẩm truyền thông (áp phích hoặc video clip) lại được khuyến khích chia sẻ qua mạng xã hội hoặc kênh truyền thông của lớp/trường?", opts: ["A. Để lan tỏa thông tin hướng nghiệp hữu ích đến nhiều bạn học sinh khác và nhận lại các phản hồi, góp ý đa chiều.", "B. Để thu phí bản quyền từ những người xem bài đăng.", "C. Để thay thế hoàn toàn các buổi tư vấn hướng nghiệp của nhà trường.", "D. Để chứng minh rằng học sinh chỉ cần dùng mạng xã hội là đủ kiến thức thi đại học."], ans: 0 },
+      { id: 37, level: 2, q: "Nếu buổi hội thảo có 4 nhóm báo cáo trong thời gian 45 phút (1 tiết), Ban tổ chức cần phân bổ thời gian như thế nào là hợp lí nhất?", opts: ["A. Dành khoảng 5 phút khai mạc/tổng kết, mỗi nhóm trình bày 6–7 phút và dành 2–3 phút hỏi đáp nhanh sau mỗi phần trình bày.", "B. Dành 35 phút cho nhóm đầu tiên trình bày, 3 nhóm còn lại mỗi nhóm chỉ có 3 phút.", "C. Bỏ qua phần khai mạc, tổng kết và không cho phép khán giả đặt câu hỏi giao lưu.", "D. Dành 30 phút để giới thiệu đại biểu và 15 phút để thu dọn bàn ghế."], ans: 0 },
+      { id: 38, level: 2, q: "Tại sao khi làm việc nhóm chuẩn bị hội thảo, việc sử dụng các công cụ cộng tác trực tuyến (như Google Docs, Google Slides, Padlet, Zalo nhóm) lại mang lại hiệu quả cao?", opts: ["A. Giúp các thành viên dễ dàng chia sẻ tài liệu, cùng chỉnh sửa nội dung mọi lúc mọi nơi và theo dõi tiến độ công việc minh bạch.", "B. Vì các công cụ này tự động làm hết toàn bộ bài tập mà học sinh không cần suy nghĩ.", "C. Vì học sinh không được phép gặp mặt trực tiếp để trao đổi bài học.", "D. Vì các công cụ này không cần kết nối Internet vẫn đồng bộ dữ liệu theo thời gian thực."], ans: 0 },
+      { id: 39, level: 2, q: "Trong một dự án phát triển phần mềm quản lí bệnh viện, vai trò của Chuyên viên phân tích nghiệp vụ (Business Analyst - BA) là gì?", opts: ["A. Làm cầu nối giữa bác sĩ/nhân viên y tế (khách hàng) với đội ngũ lập trình viên để chuyển hóa nhu cầu thực tế thành yêu cầu kĩ thuật phần mềm.", "B. Trực tiếp cài đặt hệ điều hành Windows cho tất cả máy tính trong bệnh viện.", "C. Sửa chữa các thiết bị chụp X-quang và siêu âm khi bị hỏng hóc phần cứng.", "D. Tuyển dụng bác sĩ và điều dưỡng cho các khoa khám bệnh."], ans: 0 },
+      { id: 40, level: 2, q: "Việc tìm hiểu kĩ thông tin các cơ sở đào tạo CNTT ngay từ lớp 12 giúp học sinh tránh được sai lầm phổ biến nào?", opts: ["A. Chọn ngành học theo phong trào hoặc cảm tính mà không phù hợp với năng lực bản thân, tổ hợp môn thế mạnh và điều kiện kinh tế gia đình.", "B. Đạt điểm quá cao trong kì thi tốt nghiệp trung học phổ thông.", "C. Biết quá nhiều thông tin về điểm chuẩn của các trường đại học.", "D. Phải tham gia quá nhiều hoạt động ngoại khóa bổ ích ở trường."], ans: 0 },
+
+      { id: 41, level: 3, q: "Bạn Nam học giỏi môn Toán, Vật lí, Tiếng Anh và rất yêu thích việc tìm hiểu cách hoạt động của trí tuệ nhân tạo, xử lí dữ liệu lớn. Ngành học nào sau đây phù hợp nhất với sở thích và năng lực của Nam?", opts: ["A. Khoa học máy tính hoặc Trí tuệ nhân tạo và Khoa học dữ liệu.", "B. Thiết kế thời trang và công nghệ may.", "C. Quản trị dịch vụ du lịch và lữ hành.", "D. Kĩ thuật trắc địa – bản đồ."], ans: 0 },
+      { id: 42, level: 3, q: "Bạn Hà có khiếu thẩm mĩ tốt, thích vẽ đồ họa trên máy tính, am hiểu tâm lí người dùng nhưng không thích đi sâu vào lập trình hệ thống phức tạp. Vị trí việc làm nào trong lĩnh vực CNTT phù hợp nhất với Hà?", opts: ["A. Chuyên viên thiết kế giao diện và trải nghiệm người dùng (UI/UX Designer) hoặc Thiết kế đồ họa số.", "B. Kĩ sư quản trị hạ tầng mạng viễn thông và máy chủ đám mây.", "C. Chuyên gia kiểm thử xâm nhập và bảo mật hệ thống ngân hàng.", "D. Kĩ sư phát triển hệ điều hành nhúng cho ô tô tự lái."], ans: 0 },
+      { id: 43, level: 3, q: "Nhóm 1 được phân công trình bày chủ đề "Ứng dụng CNTT trong lĩnh vực Nông nghiệp tại địa phương". Cách triển khai nội dung nào sau đây sẽ thuyết phục người nghe nhất?", opts: ["A. Nêu thực trạng sản xuất nông nghiệp địa phương, chỉ ra các bài toán cần giải quyết (quản lí mùa vụ, truy xuất nguồn gốc, tiêu thụ sản phẩm) và đề xuất các vị trí nhân lực CNTT tương ứng.", "B. Chỉ liệt kê định nghĩa chung chung về máy tính điện tử và lịch sử ra đời của mạng Internet.", "C. Sao chép bảng điểm chuẩn của 20 trường đại học đào tạo ngành Nông học trên cả nước.", "D. Trình bày cách sửa chữa lỗi kết nối máy in trong văn phòng hành chính."], ans: 0 },
+      { id: 44, level: 3, q: "Trong buổi hội thảo, khi nhóm em đang trình bày về cơ hội việc làm ngành Kĩ thuật phần mềm, một bạn đặt câu hỏi: "Nếu em không theo học đại học 4 năm mà học cao đẳng nghề hoặc các khóa đào tạo lập trình thực hành thì cơ hội việc làm như thế nào?". Câu trả lời nào sau đây khách quan và đúng đắn nhất?", opts: ["A. Học cao đẳng hoặc đào tạo nghề giúp rút ngắn thời gian, chú trọng thực hành nên có thể đi làm sớm ở các vị trí lập trình ứng dụng; tuy nhiên học đại học sẽ cung cấp nền tảng lí thuyết sâu rộng hơn để phát triển lên các vị trí nghiên cứu, quản lí cấp cao.", "B. Học cao đẳng nghề hoàn toàn không thể xin được việc làm trong bất kì công ty CNTT nào.", "C. Học đại học là lãng phí thời gian vì các công ty phần mềm không bao giờ tuyển sinh viên tốt nghiệp đại học.", "D. Cả hai bậc học đều không cần học kiến thức Tin học mà chỉ cần biết sử dụng mạng xã hội."], ans: 0 },
+      { id: 45, level: 3, q: "Nhóm của Minh chuẩn bị làm một video clip 60 giây (ở hoạt động Vận dụng) để giới thiệu về ngành An toàn thông tin cho học sinh khối 12. Kịch bản nào sau đây là hấp dẫn và hiệu quả nhất?", opts: ["A. Mở đầu bằng một tình huống thực tế về rủi ro mất tài khoản mạng xã hội (5s) → Giới thiệu vai trò "lá chắn số" của chuyên viên An toàn thông tin (20s) → Nêu kĩ năng cần có và các trường đào tạo tiêu biểu (25s) → Thông điệp kêu gọi tìm hiểu ngành (10s).", "B. Quay cảnh một bạn học sinh ngồi đọc liên tục một trang văn bản dài 1.000 chữ về lịch sử ngành mật mã học trong 60 giây.", "C. Chèn 50 bức ảnh chụp màn hình bảng điểm chuẩn của các trường đại học chạy lướt qua với tốc độ 1 giây/ảnh kèm nhạc nền sôi động.", "D. Chỉ quay cảnh các thành viên trong nhóm ngồi thảo luận mà không có lời bình hay chữ chú thích nội dung."], ans: 0 },
+      { id: 46, level: 3, q: "Khi tra cứu thông tin tuyển sinh của Trường Đại học Công nghệ (ĐHQGHN) và Trường Đại học Bách khoa Hà Nội, bạn Lan thấy cùng một ngành Công nghệ thông tin nhưng mỗi trường lại chia thành nhiều chương trình khác nhau (chương trình chuẩn, chương trình chất lượng cao, chương trình liên kết quốc tế) với mức học phí và điểm chuẩn chênh lệch. Lan nên tư vấn cho các bạn cùng lớp điều gì?", opts: ["A. Cần đọc kĩ đề án tuyển sinh để phân biệt rõ mã ngành, chương trình đào tạo, chuẩn đầu ra ngoại ngữ và mức học phí từng hệ để đăng kí nguyện vọng phù hợp với năng lực và tài chính gia đình.", "B. Chỉ cần chọn bừa một mã ngành có chữ "Công nghệ thông tin" vì tất cả các chương trình đều có học phí và điểm chuẩn như nhau.", "C. Luôn chọn chương trình có học phí cao nhất vì chắc chắn điểm chuẩn của chương trình đó là thấp nhất.", "D. Bỏ qua thông tin về học phí và chuẩn đầu ra vì sau khi trúng tuyển sinh viên có thể tự ý đổi sang bất kì ngành nào khác."], ans: 0 },
+      { id: 47, level: 3, q: "Trong buổi hội thảo, Ban tổ chức nhận thấy phần trình bày của Nhóm 2 đã kéo dài quá 3 phút so với quy định, có nguy cơ làm thiếu thời gian của Nhóm 3 và Nhóm 4. Là người điều hành (MC), em sẽ xử lí tình huống này như thế nào?", opts: ["A. Ra tín hiệu nhắc thời gian tế nhị cho Nhóm 2, lịch sự mời nhóm tóm tắt ý kết luận trong 30 giây cuối và chuyển bớt câu hỏi giao lưu của nhóm sang phần tổng kết chung cuối giờ.", "B. Ngắt lời ngay lập tức giữa câu nói của bạn thuyết trình và yêu cầu cả nhóm đi về chỗ ngồi.", "C. Mặc kệ Nhóm 2 trình bày bao lâu tùy ý, hết giờ thì Nhóm 3 và Nhóm 4 không cần trình bày nữa.", "D. Trừ hết toàn bộ điểm của Nhóm 2 mà không thông báo cho giáo viên và cả lớp biết."], ans: 0 },
+      { id: 48, level: 3, q: "Một học sinh lớp 12 có thế mạnh về giao tiếp, tổ chức sự kiện, yêu thích kinh doanh nhưng cũng muốn làm việc trong ngành công nghiệp phần mềm. Vị trí nghề nghiệp nào sau đây là sự kết hợp lí tưởng cho bạn ấy?", opts: ["A. Quản trị dự án CNTT (IT Project Manager) hoặc Chuyên viên phân tích nghiệp vụ phần mềm (IT Business Analyst).", "B. Kĩ sư thiết kế vi mạch vật lí trong phòng sạch.", "C. Lập trình viên chuyên viết trình điều khiển thiết bị (Driver) cấp thấp.", "D. Chuyên viên bảo trì hạ tầng cáp mạng ngầm."], ans: 0 },
+      { id: 49, level: 3, q: "Để khảo sát nhu cầu quan tâm đến các ngành nghề CNTT của 45 học sinh trong lớp trước khi tổ chức hội thảo, Ban tổ chức nên sử dụng giải pháp số nào để thu thập và thống kê dữ liệu nhanh nhất?", opts: ["A. Tạo biểu mẫu khảo sát trực tuyến bằng Google Forms, gửi link vào nhóm lớp và sử dụng biểu đồ thống kê tự động của công cụ để phân tích kết quả.", "B. Phát 45 tờ giấy trắng cho từng bạn tự viết tự do, sau đó ngồi đếm thủ công từng tờ.", "C. Hỏi miệng từng bạn trong giờ ra chơi và cố gắng ghi nhớ kết quả trong đầu.", "D. Chỉ hỏi ý kiến của 3 bạn tổ trưởng rồi suy ra nguyện vọng của cả lớp."], ans: 0 },
+      { id: 50, level: 3, q: "Trong phần phản biện, một học sinh đặt câu hỏi: "Làm việc trong ngành CNTT có phải lúc nào cũng phải ngồi một mình trước máy tính 8–10 tiếng mỗi ngày và ít giao tiếp với xã hội không?". Câu trả lời nào giúp giải tỏa hiểu lầm này một cách thuyết phục nhất?", opts: ["A. Không hẳn vậy; các dự án CNTT hiện nay vận hành theo mô hình làm việc nhóm linh hoạt (Agile/Scrum), đòi hỏi lập trình viên phải thường xuyên họp trao đổi ý tưởng, thảo luận giải pháp với đồng nghiệp và làm việc trực tiếp với khách hàng.", "B. Đúng vậy, tất cả nhân viên ngành CNTT đều bị cấm nói chuyện với đồng nghiệp trong suốt giờ làm việc.", "C. Đúng vậy, vì máy tính có thể thay thế hoàn toàn nhu cầu giao tiếp của con người.", "D. Chỉ có giám đốc công ty mới được giao tiếp, còn nhân viên kĩ thuật thì không bao giờ gặp mặt ai."], ans: 0 },
+      { id: 51, level: 3, q: "Nhóm 4 thiết kế một áp phích (Poster) thông báo về buổi hội thảo hướng nghiệp của lớp 12A. Bố cục thông tin nào trên áp phích giúp người xem nắm bắt thông tin nhanh và đầy đủ nhất?", opts: ["A. Tiêu đề chính nổi bật → Thời gian, địa điểm tổ chức → Các chuyên đề chính và khách mời → Thông tin liên hệ Ban tổ chức/Mã QR đăng kí câu hỏi.", "B. Viết một đoạn văn dài 500 chữ bằng cỡ chữ nhỏ xíu trải đều từ trên xuống dưới mà không có tiêu đề.", "C. Chỉ để một bức ảnh phong cảnh thiên nhiên đẹp mắt và không ghi thời gian, địa điểm tổ chức.", "D. Ghi đầy đủ danh sách 45 học sinh trong lớp kèm ngày tháng năm sinh của từng bạn."], ans: 0 },
+      { id: 52, level: 3, q: "Khi sử dụng công cụ AI (như ChatGPT hoặc Gemini) để hỗ trợ lên dàn ý bài thuyết trình về các cơ sở đào tạo CNTT, học sinh cần thực hiện bước kiểm tra nào quan trọng nhất trước khi đưa nội dung vào slide?", opts: ["A. Đối chiếu trực tiếp mọi thông tin về mã ngành, tổ hợp xét tuyển và điểm chuẩn với Cổng thông tin tuyển sinh chính thức của các trường đại học để loại bỏ thông tin sai lệch.", "B. Dịch toàn bộ dàn ý sang tiếng Anh rồi dịch ngược lại tiếng Việt để kiểm tra lỗi chính tả.", "C. Hỏi lại chính công cụ AI đó câu hỏi: "Bạn có chắc chắn thông tin trên là đúng không?" và tin tuyệt đối vào câu trả lời của nó.", "D. Yêu cầu AI tự động tạo thêm 10 trang slide nữa cho bài thuyết trình dài hơn."], ans: 0 },
+      { id: 53, level: 3, q: "Một doanh nghiệp dệt may truyền thống muốn chuyển đổi số để quản lí đơn hàng xuất khẩu, theo dõi năng suất từng chuyền may theo thời gian thực và bán hàng trực tuyến. Doanh nghiệp này cần tuyển dụng nhân sự CNTT thực hiện các công việc nào?", opts: ["A. Triển khai hệ thống quản trị nguồn lực doanh nghiệp (ERP), phần mềm giám sát sản xuất và xây dựng website thương mại điện tử.", "B. Tuyển thợ sửa chữa máy khâu cơ khí và thợ nhuộm vải thủ công.", "C. Tuyển nhân viên lái xe nâng hàng trong kho vải.", "D. Tuyển bảo vệ trông giữ cổng ra vào nhà máy."], ans: 0 },
+      { id: 54, level: 3, q: "Trong buổi hội thảo, khi tổng kết đánh giá theo Rubric, giáo viên nhận thấy Nhóm 1 có nội dung nghiên cứu rất sâu sắc và chính xác nhưng phần trình bày slide hơi nhiều chữ, trong khi Nhóm 3 thiết kế slide rất đẹp mắt nhưng số liệu điểm chuẩn lại lấy từ năm 2021 (chưa cập nhật mới). Nhận xét đánh giá nào của giáo viên là công tâm và mang tính định hướng nhất?", opts: ["A. Khen ngợi tinh thần nghiên cứu nghiêm túc của Nhóm 1 và tư duy thẩm mĩ của Nhóm 3; đồng thời góp ý Nhóm 1 cần cô đọng từ khóa trên slide và nhắc nhở Nhóm 3 về tầm quan trọng của việc cập nhật dữ liệu mới nhất trong tư vấn hướng nghiệp.", "B. Cho cả hai nhóm 0 điểm vì không nhóm nào hoàn hảo 100%.", "C. Chỉ khen ngợi Nhóm 3 vì slide đẹp và phê bình gay gắt Nhóm 1 trước toàn lớp.", "D. Bỏ qua lỗi sai số liệu của Nhóm 3 vì hình thức trình bày đẹp là yếu tố quan trọng nhất."], ans: 0 },
+      { id: 55, level: 3, q: "Bạn Thảo dự định thi khối D01 (Toán, Ngữ văn, Tiếng Anh) và băn khoăn không biết khối D01 có thể xét tuyển vào các ngành thuộc lĩnh vực CNTT hay không. Dựa trên kiến thức tìm hiểu thông tin tuyển sinh ở Bài 21, câu trả lời chính xác cho Thảo là gì?", opts: ["A. Hoàn toàn có thể, vì hiện nay rất nhiều trường đại học sử dụng tổ hợp D01 (cùng với A00, A01, D07...) để xét tuyển vào các ngành Công nghệ thông tin, Hệ thống thông tin, Thương mại điện tử.", "B. Không thể, vì tất cả các trường đại học trên cả nước chỉ xét tuyển duy nhất khối A00 (Toán, Lí, Hóa) cho ngành CNTT.", "C. Khối D01 chỉ được xét tuyển vào các ngành sư phạm Ngữ văn và Báo chí.", "D. Thảo bắt buộc phải thi lại khối B00 (Toán, Hóa, Sinh) mới được học lập trình."], ans: 0 },
+      { id: 56, level: 3, q: "Khi chia sẻ sản phẩm truyền thông hướng nghiệp lên không gian mạng (ở hoạt động Vận dụng), hành vi nào sau đây thể hiện văn hóa ứng xử và tôn trọng bản quyền số?", opts: ["A. Sử dụng hình ảnh, âm nhạc miễn phí bản quyền hoặc tự sáng tạo; ghi rõ nguồn trích dẫn số liệu và chú thích minh bạch nếu có sử dụng công cụ AI hỗ trợ.", "B. Tải video hướng nghiệp của một kênh YouTube nổi tiếng, cắt bỏ logo của họ rồi đăng lên kênh của nhóm mình.", "C. Tự ý chụp ảnh chân dung của bạn bè trong lớp với biểu cảm chưa đẹp để chế ảnh hài hước câu tương tác.", "D. Đăng kèm các đường link quảng cáo trò chơi điện tử không rõ nguồn gốc dưới phần bình luận."], ans: 0 },
+      { id: 57, level: 3, q: "Một bạn học sinh nhận xét: "Em thấy ngành CNTT hiện nay đang phát triển rất nóng, lương cao nên em sẽ đăng kí vào ngành này dù em không thích làm việc với máy tính và rất sợ tư duy logic". Lời khuyên hướng nghiệp nào sau đây là chân thành và hữu ích nhất dành cho bạn?", opts: ["A. Chọn nghề cần dựa trên sự hài hòa giữa nhu cầu xã hội với sở thích, năng lực cá nhân; nếu không yêu thích công nghệ và tư duy logic, việc theo học ngành CNTT sẽ rất áp lực, bạn nên tìm hiểu thêm các ngành nghề khác phù hợp với thế mạnh của mình.", "B. Bạn cứ đăng kí học đi vì vào đại học chỉ cần học thuộc lòng là sẽ trở thành kĩ sư phần mềm giỏi.", "C. Bạn nên chọn ngành CNTT vì chỉ cần đi làm 1 năm là có thể nghỉ hưu sớm.", "D. Sở thích và năng lực cá nhân không có bất kì ảnh hưởng nào đến kết quả học tập đại học."], ans: 0 },
+      { id: 58, level: 3, q: "Trong quy trình tổ chức hội thảo ở Bài 21, nếu Ban tổ chức bỏ qua bước lập kế hoạch chi tiết và phân công nhiệm vụ cụ thể ở Hoạt động 1 thì hậu quả nào dễ xảy ra nhất?", opts: ["A. Các nhóm làm việc chồng chéo nội dung, thiếu sự chuẩn bị về thiết bị/thời gian, dẫn đến buổi hội thảo lộn xộn và không đạt mục tiêu đề ra.", "B. Buổi hội thảo sẽ diễn ra nhanh hơn và đạt chất lượng cao hơn bình thường.", "C. Các nhóm sẽ tự động biết cách phối hợp ăn ý mà không cần trao đổi với nhau.", "D. Giáo viên sẽ tự động làm thay toàn bộ phần trình bày của các nhóm."], ans: 0 },
+      { id: 59, level: 3, q: "Sự phát triển của Trí tuệ nhân tạo (AI) tạo sinh hiện nay đặt ra yêu cầu mới nào đối với người học và chuyên viên ngành CNTT trong tương lai?", opts: ["A. Không chỉ biết lập trình cơ bản mà cần biết khai thác công cụ AI để tăng năng suất, đồng thời rèn luyện tư duy phản biện, khả năng kiểm chứng thông tin và đạo đức nghề nghiệp.", "B. Không cần học bất kì ngôn ngữ lập trình hay kiến thức Tin học nào nữa vì AI đã làm thay tất cả.", "C. Chỉ cần học cách đặt câu lệnh (prompt) đơn giản là có thể thay thế được các kĩ sư hệ thống giàu kinh nghiệm.", "D. Ngành CNTT sẽ biến mất hoàn toàn trong vài năm tới nên không cần đào tạo nhân lực nữa."], ans: 0 },
+      { id: 60, level: 3, q: "Giá trị thiết thực nhất mà học sinh lớp 12 nhận được sau khi trực tiếp tham gia tổ chức và trình bày trong buổi "Hội thảo hướng nghiệp" của Bài 21 là gì?", opts: ["A. Có cái nhìn toàn diện, thực tế về thế giới nghề nghiệp CNTT và thông tin tuyển sinh đại học; đồng thời rèn luyện kĩ năng làm việc nhóm, thuyết trình, giao tiếp và ứng dụng công nghệ số vào thực tiễn.", "B. Thuộc lòng toàn bộ mã ngành của hơn 200 trường đại học trên cả nước.", "C. Được miễn thi môn Tin học trong tất cả các kì kiểm tra của năm học.", "D. Trở thành chuyên gia tư vấn tuyển sinh chuyên nghiệp ngay khi chưa tốt nghiệp THPT."], ans: 0 }
+    ];
+
+    const LEVEL_NAMES = {
+      1: "Mức 1: Nhận biết",
+      2: "Mức 2: Thông hiểu",
+      3: "Mức 3: Vận dụng & Vận dụng cao"
+    };
+
+    const userAnswers = {};
+    let currentFilter = "all";
+
+    function switchTab(tabId, btnEl) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(tabId).classList.add("active");
+      btnEl.classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterLevel(lvl, btnEl) {
+      currentFilter = lvl;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btnEl.classList.add("active");
+      renderQuiz();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      document.getElementById("liveScore").textContent = `Đã làm: ${answeredCount}/60 câu`;
+    }
+
+    function selectOption(qId, optIdx) {
+      userAnswers[qId] = optIdx;
+      updateProgress();
+
+      const item = QUESTIONS.find(x => x.id === qId);
+      const card = document.getElementById(`q-card-${qId}`);
+      const labels = card.querySelectorAll(".option-label");
+      const fb = document.getElementById(`fb-${qId}`);
+
+      labels.forEach((lbl, idx) => {
+        lbl.classList.remove("correct", "incorrect");
+        if (idx === item.ans) {
+          lbl.classList.add("correct");
+        } else if (idx === optIdx) {
+          lbl.classList.add("incorrect");
+        }
+      });
+
+      fb.classList.add("show");
+      if (optIdx === item.ans) {
+        fb.className = "feedback show ok";
+        fb.textContent = `Chính xác! Đáp án đúng là ${item.opts[item.ans]}.`;
+      } else {
+        fb.className = "feedback show bad";
+        fb.textContent = `Chưa chính xác. Đáp án đúng là ${item.opts[item.ans]}.`;
+      }
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      const list = currentFilter === "all"
+        ? QUESTIONS
+        : QUESTIONS.filter(q => String(q.level) === currentFilter);
+
+      container.innerHTML = list.map(item => {
+        const chosen = userAnswers[item.id];
+        const hasChosen = chosen !== undefined;
+        const optionsHtml = item.opts.map((optText, idx) => {
+          let cls = "option-label";
+          if (hasChosen) {
+            if (idx === item.ans) cls += " correct";
+            else if (idx === chosen) cls += " incorrect";
+          }
+          const checkedAttr = chosen === idx ? "checked" : "";
+          return `
+            <label class="${cls}">
+              <input type="radio" name="q_${item.id}" value="${idx}" ${checkedAttr} onchange="selectOption(${item.id}, ${idx})" />
+              <span>${optText}</span>
+            </label>
+          `;
+        }).join("");
+
+        let fbClass = "feedback";
+        let fbText = "";
+        if (hasChosen) {
+          fbClass += " show " + (chosen === item.ans ? "ok" : "bad");
+          fbText = chosen === item.ans
+            ? `Chính xác! Đáp án đúng là ${item.opts[item.ans]}.`
+            : `Chưa chính xác. Đáp án đúng là ${item.opts[item.ans]}.`;
+        }
+
+        return `
+          <div class="question-item" id="q-card-${item.id}">
+            <div class="q-meta">Câu ${item.id} • ${LEVEL_NAMES[item.level]}</div>
+            <div class="q-title">${item.q}</div>
+            <div class="options">${optionsHtml}</div>
+            <div class="${fbClass}" id="fb-${item.id}">${fbText}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function gradeAll() {
+      let correctCount = 0;
+      QUESTIONS.forEach(item => {
+        if (userAnswers[item.id] === item.ans) {
+          correctCount++;
+        }
+      });
+
+      const score10 = ((correctCount / QUESTIONS.length) * 10).toFixed(2);
+      const banner = document.getElementById("finalResult");
+      banner.classList.add("show");
+      banner.innerHTML = `Kết quả: Trả lời đúng <strong>${correctCount}/60</strong> câu • Điểm quy đổi: <strong>${score10}/10</strong>`;
+
+      QUESTIONS.forEach(item => {
+        if (userAnswers[item.id] === undefined) {
+          userAnswers[item.id] = -1;
+        }
+      });
+      renderQuiz();
+      banner.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function resetQuiz() {
+      Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+      document.getElementById("finalResult").classList.remove("show");
+      document.getElementById("finalResult").innerHTML = "";
+      updateProgress();
+      renderQuiz();
+    }
+
+    renderQuiz();
+    updateProgress();
+  </script>
+</body>
+</html>
